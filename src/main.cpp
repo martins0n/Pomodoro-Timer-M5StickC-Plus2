@@ -565,6 +565,10 @@ void updateTimer() {
     unsigned long elapsed = millis() - phaseStartedAt;
     if (elapsed >= phaseRemainMs) {
         advancePhase();
+    } else if (phaseRemainMs - elapsed <= PRE_WAKE_MS) {
+        // Light up for the final countdown; called every tick so the
+        // screen stays at full brightness instead of dimming mid-countdown.
+        power.resetActivity();
     }
 }
 

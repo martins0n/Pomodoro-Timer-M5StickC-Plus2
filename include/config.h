@@ -14,6 +14,7 @@
 #define TIMEOUT_DISPLAY_OFF 120000UL  // 2 min → display off
 #define TIMEOUT_DEEP_SLEEP  900000UL  // 15 min → deep sleep (menu/editor)
 #define TIMEOUT_PAUSE_SLEEP 1800000UL // 30 min → deep sleep (paused timer)
+#define PRE_WAKE_MS         10000UL   // 10 s before phase end → wake screen
 
 // ── CPU frequencies (MHz) ──────────────────────────────────────────
 #define CPU_ACTIVE 240
