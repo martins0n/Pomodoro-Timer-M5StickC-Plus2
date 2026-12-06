@@ -354,6 +354,12 @@ void startTimer(int presetIdx) {
 
 // ── Advance to next phase or finish ────────────────────────────────
 void advancePhase() {
+    // Wake the screen so the user sees the transition, and restart the
+    // inactivity clock — otherwise finishing the last loop drops straight
+    // into deep sleep (idle time counts from the last button press).
+    power.resetActivity();
+    drawTimer();  // show the final frame (00:00) while the beeps play
+
     if (phase == PHASE_WORK) {
         // Go to break
         phase = PHASE_BREAK;
@@ -559,6 +565,10 @@ void updateTimer() {
     unsigned long elapsed = millis() - phaseStartedAt;
     if (elapsed >= phaseRemainMs) {
         advancePhase();
+    } else if (phaseRemainMs - elapsed <= PRE_WAKE_MS) {
+        // Light up for the final countdown; called every tick so the
+        // screen stays at full brightness instead of dimming mid-countdown.
+        power.resetActivity();
     }
 }
 
