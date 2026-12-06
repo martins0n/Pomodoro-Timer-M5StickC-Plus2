@@ -67,6 +67,7 @@ Custom values are saved to flash and persist across reboots.
 - **15 minutes** idle in menu → deep sleep (press A to wake)
 - **30 minutes** idle when paused → deep sleep (press A to wake)
 - Running timer never enters deep sleep
+- Phase change (work ↔ break) and session end wake the screen
 - CPU scales down when idle (240 → 80 MHz)
 - **Motion wake**: picking up or tilting the device wakes the screen when dimmed or off (uses MPU6886 accelerometer at 5 Hz, ~0.5 mA)
 
